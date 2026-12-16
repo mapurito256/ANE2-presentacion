@@ -51,6 +51,7 @@ cd Presentación-Plataforma && latexmk -pdf plataforma.tex
 | D1 | — | Portada |
 | D2 | Introducción | Flujo general |
 | D7 | Nivel de usuario | Servicios |
+| D20 | Nivel de usuario | Control de usuarios y sesiones |
 | D8 | Nivel de usuario | Monitoreo en vivo |
 | D9 | Nivel de usuario | Campañas de medición |
 | D10 | Nivel de usuario | Reporte de cumplimiento |
