@@ -7,7 +7,7 @@
         nota/.style={caviso, minimum height=0.55cm, font=\sffamily\tiny, inner sep=2pt}]
         \foreach \x/\t/\e [count=\k] in {0/{Persona}/cext, 3.6/{Interfaz web}/cweb, 7.2/{Servicio de\\coordinación}/ccoord, 10.8/{Sensor RF}/cext} {
             \node[usar/.expand once=\e, minimum width=2.3cm] (h\k) at (\x,0) {\t};
-            \draw[dashed, gray] (h\k.south) -- (\x,-6.5);
+            \draw[dashed, gray] (h\k.south) -- (\x,-6.9);
         }
         \draw[msg] (0,-1) -- node[etq, above, fill=white, inner sep=1pt] {define parámetros e inicia} (3.6,-1);
         \draw[msg] (3.6,-1.6) -- node[etq, above, fill=white, inner sep=1pt] {solicita la adquisición} (7.2,-1.6);
@@ -15,16 +15,17 @@
         \draw[msg] (10.8,-3) -- node[etq, above, fill=white, inner sep=1pt] {consulta periódicamente sus órdenes} (7.2,-3);
         \draw[msg] (7.2,-3.6) -- node[etq, above, fill=white, inner sep=1pt] {entrega la configuración} (10.8,-3.6);
         \draw[msg] (10.8,-4.2) -- node[etq, above, fill=white, inner sep=1pt] {espectro, estado, GPS y audio} (7.2,-4.2);
-        \node[nota] at (7.2,-4.75) {guarda los datos};
-        \draw[msg, blue!60!black, line width=1.2pt] (7.2,-5.5) -- node[etq, above, fill=white, inner sep=1pt] {notifica (WebSocket)} (3.6,-5.5);
-        \draw[msg] (3.6,-6.1) -- node[etq, above, fill=white, inner sep=1pt] {espectro, waterfall y audio} (0,-6.1);
+        \node[nota] at (7.2,-4.75) {el espectro en vivo no se guarda};
+        \draw[msg] (3.6,-5.45) -- node[etq, above, fill=white, inner sep=1pt] {consulta el espectro sin pausa} (7.2,-5.45);
+        \draw[msg, blue!60!black, line width=1.2pt] (7.2,-5.95) -- node[etq, above, fill=white, inner sep=1pt] {espectro más reciente} (3.6,-5.95);
+        \draw[msg] (3.6,-6.5) -- node[etq, above, fill=white, inner sep=1pt] {espectro, waterfall y audio} (0,-6.5);
     \end{tikzpicture}%
     }
 
     \vspace{0.2cm}
     \begin{tikzpicture}[diag]
         \node[chip] (c1) {El sensor siempre inicia la comunicación};
-        \node[chip, right=0.25cm of c1] (c2) {Servidor $\rightarrow$ interfaz: push, sin polling};
+        \node[chip, right=0.25cm of c1] (c2) {Espectro por consulta · avisos por push};
         \node[chip, right=0.25cm of c2] (c3) {Audio: canal propio};
     \end{tikzpicture}
 \end{frame}
