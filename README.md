@@ -48,7 +48,7 @@ cd Presentación-Plataforma && latexmk -pdf plataforma.tex
 | Archivo | Sección | Contenido |
 |---------|---------|-----------|
 | D1 | — | Portada |
-| D2 | Introducción | Qué es la plataforma |
+| D2 | Introducción | Flujo general |
 | D3 | Introducción | Del dato al reporte |
 | D4 | Nivel de usuario | Ingreso y autenticación |
 | D5 | Nivel de usuario | Perfiles y control de acceso |
