@@ -1,19 +1,16 @@
 % Campañas de medición: qué las define y su ciclo de vida
 \begin{frame}{Campañas de medición}
     \centering
-    \vspace*{0.1cm}\resizebox{0.85\textwidth}{!}{%
+    \vspace*{0.1cm}\resizebox{0.75\textwidth}{!}{%
     \begin{tikzpicture}[diag, est/.style={cweb, minimum width=2.3cm}]
         \node[est] (p) at (0,0) {Programada};
-        \node[est] (a) at (3.9,0) {Activa};
-        \node[est] (e) at (7.8,0) {En ejecución};
-        \node[est, cok] (c) at (11.7,0) {Completada};
-        \node[est, cmal] (x) at (5.85,-1.6) {Cancelada};
-        \draw[flecha] (p) -- node[etq, below] {manual o\\por fecha} (a);
-        \draw[flecha] (a) -- (e);
+        \node[est] (e) at (5,0) {En ejecución};
+        \node[est, cok] (c) at (10,0) {Terminada};
+        \node[est, cmal] (x) at (5,-1.6) {Cancelada};
+        \draw[flecha] (p) -- node[etq, below] {manual o\\por fecha} (e);
         \draw[flecha] (e) -- node[etq, below] {cierre\\automático} (c);
         \draw[flecha, dashed, gray] (p.south) |- (x.west);
-        \draw[flecha, dashed, gray] (a.south) -- (x);
-        \draw[flecha, dashed, gray] (e.south) |- (x.east);
+        \draw[flecha, dashed, gray] (e.south) -- (x.north);
     \end{tikzpicture}%
     }
 

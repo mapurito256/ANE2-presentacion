@@ -11,6 +11,7 @@ Plataforma web centralizada de la entidad reguladora: opera la red de sensores, 
 - **Técnico / operador:** dispositivos y mapa, monitoreo en vivo, campañas, alertas, reportes.
 - **Administrador:** todo lo anterior, más catálogo de antenas, sensores, cuentas y roles, parámetros globales.
 - Ingreso con identidad institucional (Azure AD) o acceso local para cuentas de servicio. Roles guardados en la base de datos; bitácora con usuario y hora.
+- Estados de una campaña en la interfaz: programada, en ejecución, terminada y cancelada.
 - Vistas: Inicio, Dispositivos, Monitoreo, Campañas, Alertas, Configuración (solo administración); audio dentro del monitoreo.
 
 ## Por dentro
