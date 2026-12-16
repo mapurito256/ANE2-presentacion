@@ -17,5 +17,9 @@
     }
 
     \vspace{0.25cm}
-    \tikz\node[draw=gray!50, line width=0.6pt, inner sep=1pt] {\includegraphics[height=0.55\textheight]{pantallazo-monitoreo-campaña.png}};
+    % Recorte de una captura de campaña: solo las gráficas, sin la cabecera ni los controles de reproducción
+    \tikz\node[draw=gray!50, line width=0.6pt, inner sep=1pt] {\includegraphics[height=0.48\textheight, trim=38 64 39 262, clip]{pantallazo-monitoreo-campaña.png}};
+
+    \vspace{0.05cm}
+    {\scriptsize\color{gray!80!black} Espectro y waterfall de la banda FM (imagen ilustrativa, datos de una campaña)}
 \end{frame}
