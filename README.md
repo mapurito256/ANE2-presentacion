@@ -33,6 +33,7 @@ latexmk -c                      # borrar auxiliares y conservar el PDF
 | D5 | Fundamentos | Procesamiento del nodo |
 | D4 | Fundamentos | Nodo sensor |
 | D14 | Fundamentos | Plataforma web |
+| D16 | Fundamentos | Comunicación en tiempo real de la plataforma |
 | D6 | Fundamentos | Campañas de medición |
 | D13 | Fundamentos | Despliegue del sistema |
 | D12 | Metodología | Red de nodos sensores en la plataforma |
