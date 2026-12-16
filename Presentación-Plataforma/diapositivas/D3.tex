@@ -2,14 +2,14 @@
 \begin{frame}{Del dato al reporte}
     \centering
     \resizebox{\textwidth}{!}{%
-    \begin{tikzpicture}[diag, paso/.style={caja, minimum width=2.4cm, minimum height=1.5cm, font=\sffamily\small}]
+    \begin{tikzpicture}[diag, paso/.style={caja, minimum width=2.5cm, minimum height=1.5cm, font=\sffamily\scriptsize}]
         \foreach \x/\vb/\tx/\es/\lu [count=\k] in {
             0/Configurar/{La persona define\\la medición}/cweb/Web,
-            3/Medir/{El sensor\\adquiere}/cext/Campo,
-            6/Conservar/{El servidor guarda\\y avisa}/ccoord/Servidor,
-            9/Analizar/{Detecta emisiones\\y compara}/ccoord/Servidor,
-            12/Informar/{Reporte de\\cumplimiento}/cok/Web} {
-            \node[paso, usar/.expand once=\es] (p\k) at (\x,0) {\textbf{\vb}\\\scriptsize\tx};
+            3.4/Medir/{El sensor\\adquiere}/cext/Campo,
+            6.8/Conservar/{El servidor guarda\\y avisa}/ccoord/Servidor,
+            10.2/Analizar/{Detecta emisiones\\y compara}/ccoord/Servidor,
+            13.6/Informar/{Reporte de\\cumplimiento}/cok/Web} {
+            \node[paso, usar/.expand once=\es] (p\k) at (\x,0) {{\small\textbf{\vb}}\\\tx};
             \node[numero] at (p\k.north west) {\k};
             \node[etq, font=\sffamily\scriptsize\itshape, below=3pt of p\k] {\lu};
         }
@@ -23,7 +23,7 @@
     \vspace{0.25cm}
     \begin{tikzpicture}[diag]
         \node[cok, minimum width=2.8cm, font=\sffamily\small] (a) at (0,0) {Cumple};
-        \node[caviso, minimum width=2.8cm, font=\sffamily\small] (b) at (3.4,0) {Fuera de parámetros};
-        \node[cmal, minimum width=2.8cm, font=\sffamily\small] (c) at (6.8,0) {Sin licencia asociada};
+        \node[caviso, minimum width=2.8cm, font=\sffamily\small] (b) at (3.6,0) {Fuera de parámetros};
+        \node[cmal, minimum width=2.8cm, font=\sffamily\small] (c) at (7.2,0) {Sin licencia asociada};
     \end{tikzpicture}
 \end{frame}

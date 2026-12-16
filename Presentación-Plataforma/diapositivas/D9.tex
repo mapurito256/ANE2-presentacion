@@ -4,10 +4,10 @@
     \vspace*{0.1cm}\resizebox{0.85\textwidth}{!}{%
     \begin{tikzpicture}[diag, est/.style={cweb, minimum width=2.3cm}]
         \node[est] (p) at (0,0) {Programada};
-        \node[est] (a) at (3.2,0) {Activa};
-        \node[est] (e) at (6.4,0) {En ejecución};
-        \node[est, cok] (c) at (9.6,0) {Completada};
-        \node[est, cmal] (x) at (4.8,-1.5) {Cancelada};
+        \node[est] (a) at (3.9,0) {Activa};
+        \node[est] (e) at (7.8,0) {En ejecución};
+        \node[est, cok] (c) at (11.7,0) {Completada};
+        \node[est, cmal] (x) at (5.85,-1.6) {Cancelada};
         \draw[flecha] (p) -- node[etq, below] {manual o\\por fecha} (a);
         \draw[flecha] (a) -- (e);
         \draw[flecha] (e) -- node[etq, below] {cierre\\automático} (c);
@@ -26,9 +26,9 @@
             \vspace{0.15cm}
             \begin{tikzpicture}[diag]
                 \foreach \t [count=\k] in {Nombre, Fechas, Horario, Intervalo, {Rango y resolución}, Sensores} {
-                    \pgfmathsetmacro{\cx}{mod(\k-1,2)*2.4}
+                    \pgfmathsetmacro{\cx}{mod(\k-1,2)*2.9}
                     \pgfmathsetmacro{\cy}{-floor((\k-1)/2)*0.6}
-                    \node[chip, minimum width=2.2cm] at (\cx,\cy) {\t};
+                    \node[chip, minimum width=2.7cm] at (\cx,\cy) {\t};
                 }
             \end{tikzpicture}
 
@@ -37,7 +37,7 @@
         \end{column}
         \begin{column}{0.58\textwidth}
             \centering
-            \tikz\node[draw=gray!50, line width=0.6pt, inner sep=1pt] {\includegraphics[width=\linewidth, height=0.4\textheight, keepaspectratio]{pantallazo_campaña.png}};
+            \tikz\node[draw=gray!50, line width=0.6pt, inner sep=1pt] {\includegraphics[width=\dimexpr\linewidth-3pt\relax, height=0.4\textheight, keepaspectratio]{pantallazo_campaña.png}};
         \end{column}
     \end{columns}
 \end{frame}

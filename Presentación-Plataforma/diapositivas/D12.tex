@@ -7,17 +7,17 @@
         nota/.style={caviso, minimum height=0.55cm, font=\sffamily\tiny, inner sep=2pt}]
         \foreach \x/\t/\e [count=\k] in {0/{Persona}/cext, 3.6/{Interfaz web}/cweb, 7.2/{Servicio de\\coordinación}/ccoord, 10.8/{Sensor RF}/cext} {
             \node[usar/.expand once=\e, minimum width=2.3cm] (h\k) at (\x,0) {\t};
-            \draw[dashed, gray] (h\k.south) -- (\x,-6.3);
+            \draw[dashed, gray] (h\k.south) -- (\x,-6.5);
         }
-        \draw[msg] (0,-1) -- node[etq, above] {define parámetros e inicia} (3.6,-1);
-        \draw[msg] (3.6,-1.6) -- node[etq, above] {solicita la adquisición} (7.2,-1.6);
+        \draw[msg] (0,-1) -- node[etq, above, fill=white, inner sep=1pt] {define parámetros e inicia} (3.6,-1);
+        \draw[msg] (3.6,-1.6) -- node[etq, above, fill=white, inner sep=1pt] {solicita la adquisición} (7.2,-1.6);
         \node[nota] at (7.2,-2.15) {guarda la configuración activa};
-        \draw[msg] (10.8,-2.8) -- node[etq, above] {consulta periódicamente sus órdenes} (7.2,-2.8);
-        \draw[msg] (7.2,-3.4) -- node[etq, above] {entrega la configuración} (10.8,-3.4);
-        \draw[msg] (10.8,-4.1) -- node[etq, above] {espectro, estado, GPS y audio} (7.2,-4.1);
-        \node[nota] at (7.2,-4.65) {guarda los datos};
-        \draw[msg, blue!60!black, line width=1.2pt] (7.2,-5.3) -- node[etq, above] {notifica (WebSocket)} (3.6,-5.3);
-        \draw[msg] (3.6,-5.9) -- node[etq, above] {espectro, waterfall y audio} (0,-5.9);
+        \draw[msg] (10.8,-3) -- node[etq, above, fill=white, inner sep=1pt] {consulta periódicamente sus órdenes} (7.2,-3);
+        \draw[msg] (7.2,-3.6) -- node[etq, above, fill=white, inner sep=1pt] {entrega la configuración} (10.8,-3.6);
+        \draw[msg] (10.8,-4.2) -- node[etq, above, fill=white, inner sep=1pt] {espectro, estado, GPS y audio} (7.2,-4.2);
+        \node[nota] at (7.2,-4.75) {guarda los datos};
+        \draw[msg, blue!60!black, line width=1.2pt] (7.2,-5.5) -- node[etq, above, fill=white, inner sep=1pt] {notifica (WebSocket)} (3.6,-5.5);
+        \draw[msg] (3.6,-6.1) -- node[etq, above, fill=white, inner sep=1pt] {espectro, waterfall y audio} (0,-6.1);
     \end{tikzpicture}%
     }
 

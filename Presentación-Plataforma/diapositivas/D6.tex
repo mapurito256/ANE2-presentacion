@@ -3,7 +3,7 @@
     \begin{columns}[c]
         \begin{column}{0.55\textwidth}
             \centering
-            \tikz\node[draw=gray!50, line width=0.6pt, inner sep=1pt] {\includegraphics[width=\linewidth]{pantallazo_inicio.png}};
+            \tikz\node[draw=gray!50, line width=0.6pt, inner sep=1pt] {\includegraphics[width=\dimexpr\linewidth-3pt\relax]{pantallazo_inicio.png}};
 
             \vspace{0.15cm}
             \scriptsize Panel de inicio: estadísticas, mapa y accesos directos
@@ -11,7 +11,7 @@
         \begin{column}{0.43\textwidth}
             \centering
             \begin{tikzpicture}[diag,
-                item/.style={cweb, minimum width=2cm, minimum height=0.6cm, font=\sffamily\scriptsize\bfseries},
+                item/.style={minimum width=2.2cm, minimum height=0.6cm, font=\sffamily\scriptsize\bfseries},
                 desc/.style={font=\sffamily\scriptsize, anchor=west, text width=3cm}]
                 \foreach \n/\d/\e [count=\k] in {
                     Inicio/{Mapa y estadísticas}/cweb,
@@ -20,7 +20,7 @@
                     Campañas/{Mediciones planificadas}/cweb,
                     Alertas/{Incidentes por sensor}/cweb,
                     Configuración/{Solo administración}/cext} {
-                    \node[item, usar/.expand once=\e] (m\k) at (0,{-(\k-1)*0.82}) {\n};
+                    \node[usar/.expand once=\e, item] (m\k) at (0,{-(\k-1)*0.8}) {\n};
                     \node[desc] at ([xshift=0.15cm]m\k.east) {\d};
                 }
             \end{tikzpicture}
@@ -28,8 +28,8 @@
             \vspace{0.3cm}
             \resizebox{\linewidth}{!}{\begin{tikzpicture}[diag]
                 \foreach \c/\t [count=\k] in {green!60!black/Activo, red!70!black/Desconectado, yellow!70!black/Advertencia} {
-                    \fill[\c] ({(\k-1)*2.2},0) circle (0.12);
-                    \node[anchor=west, font=\sffamily\scriptsize] at ({(\k-1)*2.2+0.12},0) {\t};
+                    \fill[\c] ({(\k-1)*2.6},0) circle (0.12);
+                    \node[anchor=west, font=\sffamily\scriptsize] at ({(\k-1)*2.6+0.12},0) {\t};
                 }
             \end{tikzpicture}}
         \end{column}

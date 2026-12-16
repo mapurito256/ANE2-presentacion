@@ -10,16 +10,16 @@
             \node[usar/.expand once=\e, minimum width=2.1cm] (h\k) at (\x,0) {\t};
             \draw[dashed, gray] (h\k.south) -- (\x,-7);
         }
-        \draw[msg] (0,-1) -- node[etq, above] {pide el reporte} (3,-1);
-        \draw[msg] (3,-1.6) -- node[etq, above] {petición (espera larga)} (6,-1.6);
-        \draw[msg] (6,-2.2) -- node[etq, above] {lee mediciones} (9,-2.2);
-        \draw[res] (9,-2.75) -- node[etq, above] {mediciones} (6,-2.75);
+        \draw[msg] (0,-1) -- node[etq, above, fill=white, inner sep=1pt] {pide el reporte} (3,-1);
+        \draw[msg] (3,-1.6) -- node[etq, above, fill=white, inner sep=1pt] {petición (espera larga)} (6,-1.6);
+        \draw[msg] (6,-2.2) -- node[etq, above, fill=white, inner sep=1pt] {lee mediciones} (9,-2.2);
+        \draw[res] (9,-2.75) -- node[etq, above, fill=white, inner sep=1pt] {mediciones} (6,-2.75);
         \node[nota] at (6,-3.45) {valida municipio\\y departamento};
-        \draw[msg] (6,-4.2) -- node[etq, above] {mediciones y ubicación} (12,-4.2);
-        \draw[res] (12,-4.8) -- node[etq, above] {emisiones y evaluación} (6,-4.8);
-        \draw[msg] (6,-5.4) -- node[etq, above] {guarda en caché} (9,-5.4);
-        \draw[res] (6,-6) -- node[etq, above] {reporte} (3,-6);
-        \draw[res] (3,-6.6) -- node[etq, above] {conclusiones} (0,-6.6);
+        \draw[msg] (6,-4.2) -- node[etq, above, fill=white, inner sep=1pt] {mediciones y ubicación} (12,-4.2);
+        \draw[res] (12,-4.8) -- node[etq, above, fill=white, inner sep=1pt] {emisiones y evaluación} (6,-4.8);
+        \draw[msg] (6,-5.4) -- node[etq, above, fill=white, inner sep=1pt] {guarda en caché} (9,-5.4);
+        \draw[res] (6,-6) -- node[etq, above, fill=white, inner sep=1pt] {reporte} (3,-6);
+        \draw[res] (3,-6.6) -- node[etq, above, fill=white, inner sep=1pt] {conclusiones} (0,-6.6);
     \end{tikzpicture}%
     }
 

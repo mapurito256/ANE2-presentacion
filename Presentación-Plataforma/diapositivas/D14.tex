@@ -4,11 +4,11 @@
     \resizebox{\textwidth}{!}{%
     \begin{tikzpicture}[diag, paso/.style={cweb, minimum width=2.3cm, minimum height=1cm}]
         \node[paso, cext] (a) at (0,0) {Llega el dato\\del sensor};
-        \node[paso] (b) at (2.9,0) {Valida la identidad\\del sensor};
-        \node[cbd, minimum width=2.3cm] (c) at (5.8,0) {Escritura\\histórica};
-        \node[paso] (d) at (8.7,0) {Compresión y\\retención automática};
-        \node[paso, cok] (e) at (11.6,0) {Consulta: último,\\rango, campaña};
-        \node[paso, ccoord] (f) at (11.6,-1.6) {Reportes\\(caché por campaña)};
+        \node[paso] (b) at (3.2,0) {Valida la identidad\\del sensor};
+        \node[cbd, minimum width=2.3cm] (c) at (6.4,0) {Escritura\\histórica};
+        \node[paso] (d) at (9.6,0) {Compresión y\\retención automática};
+        \node[paso, cok] (e) at (12.8,0) {Consulta: último,\\rango, campaña};
+        \node[paso, ccoord] (f) at (12.8,-1.7) {Reportes\\(caché por campaña)};
         \foreach \p/\q in {a/b, b/c, c/d, d/e, e/f} \draw[flecha] (\p) -- (\q);
         \node[etq, below=2pt of b, text=red!60!black] {sensor no registrado:\\se rechaza};
     \end{tikzpicture}%
