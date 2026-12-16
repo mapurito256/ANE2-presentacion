@@ -4,29 +4,35 @@
     \small \textbf{Plataforma web} mediante la cual el usuario \textbf{gestiona el sistema completo}:\\
     red de sensores, mediciones, datos históricos y reportes de cumplimiento.
 
-    \vspace{0.3cm}
-    \resizebox{0.95\textwidth}{!}{%
-    \begin{tikzpicture}[diag]
-        \node[ccoord, minimum width=3.4cm, minimum height=1.4cm, font=\sffamily\small] (srv) at (0,0) {\textbf{Servidor central}\\servicio de coordinación};
-        \node[cweb, minimum width=2.4cm] (web) at (-4.6,0) {\textbf{Interfaz web}};
-        \node[cext, minimum width=2.2cm] (usr) at (-8.2,0) {Personas\\usuarias};
-        \node[cext, minimum width=2.6cm] (sen) at (5.6,0) {\textbf{Sensores RF}\\en campo};
-        \node[cbd] (bd) at (-2.2,-2.6) {Base de datos\\histórica};
-        \node[cweb, minimum width=2.6cm] (ana) at (2.2,-2.6) {\textbf{Servicio de}\\\textbf{análisis espectral}};
-        \node[cext] (lic) at (6.4,-2.6) {Licencias y\\ubicación normativa};
-        \node[cext] (idn) at (-4.6,2.1) {Identidad\\institucional};
+    \vspace{0.5cm}
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        font=\sffamily\scriptsize,
+        >={Stealth[scale=1.1]},
+        caja/.style={draw=blue!55!black, line width=0.8pt, fill=white, rounded corners=3pt, align=center, minimum width=3.5cm, minimum height=1.15cm},
+        externo/.style={caja, fill=blue!6, minimum width=2.6cm},
+        marco/.style={draw=gray!60, dashed, rounded corners=6pt, inner sep=8pt},
+        flecha/.style={<->, line width=1.2pt, draw=blue!55!black}
+    ]
+        % --- Extremos ---
+        \node[externo] (usr) at (0,0) {\textbf{Usuarios}\\Administrador\\y técnico};
+        \node[externo] (nodos) at (12.8,0) {\textbf{Nodos sensores}\\Miden el espectro\\en campo};
 
-        \draw[dflecha] (usr) -- (web);
-        \draw[dflecha] (web) -- node[etq, above] {solicitudes /\\tiempo real} (srv);
-        \draw[dflecha] (srv) -- node[etq, above] {configuración ·\\espectro · audio} (sen);
-        \draw[dflecha] (srv) -- (bd);
-        \draw[dflecha] (srv) -- node[etq, right, pos=0.4] {mediciones /\\resultados} (ana);
-        \draw[flecha] (lic) -- (ana);
-        \draw[flecha, gray] (idn) -- node[etq, left] {inicio de sesión} (web);
-        \draw[flecha, gray] (idn) to[bend left=15] node[etq, above right] {valida} (srv.north);
+        % --- Servidor ---
+        \node[caja, fill=orange!15] (web) at (4,0) {\textbf{Interfaz web}\\Monitoreo · Campañas\\Reportes · Alertas};
+        \node[caja] (srv) at (8.7,0) {\textbf{Servidor}\\Gestiona los servicios\\y las peticiones a los sensores};
+        \node[cylinder, shape border rotate=90, aspect=0.25, draw=blue!55!black, line width=0.8pt, fill=orange!15, align=center, minimum width=3cm, minimum height=1.3cm] (bd) at (4,-2.2) {\textbf{Base de datos}\\Histórico de mediciones};
+        \node[caja] (ana) at (8.7,-2.2) {\textbf{Postprocesamiento}\\Cumplimiento normativo};
+        \node[marco, fit=(web)(srv)(bd)(ana)] (servidor) {};
+        \node[above=2pt of servidor] {\textbf{Plataforma} (infraestructura privada de la ANE)};
+
+        % --- Conexiones ---
+        \draw[flecha] (usr) -- (web);
+        \draw[flecha] (web) -- (srv);
+        \draw[flecha] (srv) -- (nodos);
+        \draw[flecha] (srv) -- (ana);
+        \draw[flecha] (srv.south west) -- (bd.north east);
     \end{tikzpicture}%
     }
 
-    \vspace{0.2cm}
-    \footnotesize Servidor central en la infraestructura privada de la entidad · acceso solo para personal autorizado
 \end{frame}
