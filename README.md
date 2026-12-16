@@ -50,8 +50,6 @@ cd Presentación-Plataforma && latexmk -pdf plataforma.tex
 | D1 | — | Portada |
 | D2 | Introducción | Flujo general |
 | D3 | Introducción | Del dato al reporte |
-| D4 | Nivel de usuario | Ingreso y autenticación |
-| D5 | Nivel de usuario | Perfiles y control de acceso |
 | D6 | Nivel de usuario | Navegación de la interfaz |
 | D7 | Nivel de usuario | Servicios |
 | D8 | Nivel de usuario | Monitoreo en vivo |
@@ -60,10 +58,7 @@ cd Presentación-Plataforma && latexmk -pdf plataforma.tex
 | D11 | Funcionamiento interno | Arquitectura y tecnologías |
 | D12 | Funcionamiento interno | Comunicación en tiempo real |
 | D13 | Funcionamiento interno | Base de datos |
-| D14 | Funcionamiento interno | Ciclo de vida de un dato |
 | D15 | Funcionamiento interno | Generación de un reporte |
 | D16 | Funcionamiento interno | Estado de la red y alertas |
-| D17 | Funcionamiento interno | Decisiones técnicas |
-| D18 | Cierre | Resumen |
 
 Las reglas de colaboración están en [AGENTS.md](AGENTS.md).
