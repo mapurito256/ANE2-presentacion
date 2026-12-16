@@ -1,0 +1,41 @@
+% Servicios de la plataforma: monitoreo, campañas, cumplimiento y audio
+\begin{frame}{Servicios}
+    \centering
+    \begin{tikzpicture}[diag,
+        tarjeta/.style={draw=blue!55!black, line width=0.8pt, rounded corners=4pt, fill=blue!4, minimum width=3.3cm, minimum height=4.3cm},
+        nombre/.style={font=\sffamily\small\bfseries, text=blue!55!black, align=center, text width=3cm},
+        lista/.style={font=\sffamily\scriptsize, align=center, text width=3cm, text=black!85}]
+        \foreach \x/\nom/\txt [count=\k] in {
+            0/{Monitoreo\\en vivo}/{Espectro y waterfall\\de un sensor y antena\\en tiempo real},
+            3.6/{Campañas\\de medición}/{Fechas, horario\\e intervalo;\\ejecución autónoma},
+            7.2/{Cumplimiento\\normativo}/{Detecta emisiones y las\\compara con las licencias\\del municipio},
+            10.8/{Audio\\AM y FM}/{Señal demodulada\\con métricas\\de modulación}} {
+            \node[tarjeta] (t\k) at (\x,0) {};
+            \node[nombre, anchor=north] at ([yshift=-0.2cm]t\k.north) {\nom};
+            \node[lista, anchor=north] at ([yshift=-2.55cm]t\k.north) {\txt};
+        }
+        % Íconos
+        \begin{scope}[shift={(0,0.25)}, line width=1pt, blue!55!black]
+            \draw[->, black!60, line width=0.6pt] (-0.9,-0.5) -- (0.95,-0.5);
+            \draw (-0.85,-0.45) -- (-0.6,-0.4) -- (-0.45,0.35) -- (-0.3,-0.4) -- (0,-0.35) -- (0.15,0.05) -- (0.3,-0.4) -- (0.55,-0.38) -- (0.65,0.5) -- (0.75,-0.42) -- (0.9,-0.42);
+        \end{scope}
+        \begin{scope}[shift={(3.6,0.2)}, blue!55!black, line width=1pt]
+            \draw[rounded corners=2pt] (-0.6,-0.5) rectangle (0.6,0.45);
+            \draw (-0.6,0.2) -- (0.6,0.2);
+            \foreach \px in {-0.35,0,0.35} \foreach \py in {-0.05,-0.3} \fill (\px,\py) circle (0.06);
+            \draw (-0.3,0.35) -- (-0.3,0.6) (0.3,0.35) -- (0.3,0.6);
+        \end{scope}
+        \begin{scope}[shift={(7.2,0.2)}, line width=1.4pt]
+            \draw[green!50!black] (0,0) circle (0.55);
+            \draw[green!50!black, line width=2pt] (-0.25,0) -- (-0.05,-0.22) -- (0.3,0.25);
+        \end{scope}
+        \begin{scope}[shift={(10.6,0.2)}, blue!55!black, line width=1pt]
+            \fill (-0.45,-0.18) rectangle (-0.25,0.18);
+            \fill (-0.25,-0.18) -- (0.05,-0.42) -- (0.05,0.42) -- (-0.25,0.18) -- cycle;
+            \foreach \r in {0.25,0.45} \draw (0.1,0) ++(-40:\r) arc (-40:40:\r);
+        \end{scope}
+    \end{tikzpicture}
+
+    \vspace{0.3cm}
+    \footnotesize \textbf{Además:} gestión de sensores y antenas · mapa de la red · alertas operativas
+\end{frame}

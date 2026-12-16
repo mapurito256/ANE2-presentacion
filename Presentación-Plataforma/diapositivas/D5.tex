@@ -1,0 +1,29 @@
+% Perfiles de usuario y control de acceso: administrador incluye todo lo del técnico
+\begin{frame}{Perfiles de usuario y control de acceso}
+    \centering
+    \begin{tikzpicture}[diag,
+        func/.style={rounded corners=3pt, fill=white, draw=gray!50, font=\sffamily\scriptsize, inner sep=3pt, minimum height=0.55cm}]
+        % Perfil administrador (contiene al técnico)
+        \draw[rounded corners=8pt, fill=orange!12, draw=orange!60!black, line width=0.8pt] (-6.5,-2.6) rectangle (6.5,2.6);
+        \node[font=\sffamily\small\bfseries, anchor=north] at (0,2.5) {Administrador};
+        \node[etq, anchor=north, font=\sffamily\scriptsize\itshape] at (0,2.05) {todo lo del técnico, y además:};
+        \foreach \t [count=\k] in {Catálogo de antenas, Gestión de sensores, Cuentas y roles, Parámetros del sistema}
+            \node[func] at ({-4.95+(\k-1)*3.3},1.25) {\t};
+
+        % Perfil técnico / operador
+        \draw[rounded corners=8pt, fill=blue!8, draw=blue!55!black, line width=0.8pt] (-6,-2.3) rectangle (6,0.6);
+        \node[font=\sffamily\small\bfseries, anchor=north] at (0,0.5) {Técnico / operador};
+        \node[etq, anchor=north, font=\sffamily\scriptsize\itshape] at (0,0.05) {uso cotidiano};
+        \foreach \t [count=\k] in {Dispositivos y mapa, Monitoreo en vivo, Campañas}
+            \node[func] at ({-3.6+(\k-1)*3.6},-0.85) {\t};
+        \foreach \t [count=\k] in {Alertas, Reportes de cumplimiento}
+            \node[func] at ({-1.8+(\k-1)*3.6},-1.65) {\t};
+    \end{tikzpicture}
+
+    \vspace{0.35cm}
+    \begin{tikzpicture}[diag]
+        \node[chip] (c1) {Roles guardados en la base de datos};
+        \node[chip, right=0.25cm of c1] (c2) {Menú visible según el rol};
+        \node[chip, right=0.25cm of c2] (c3) {Acciones registradas (usuario y hora)};
+    \end{tikzpicture}
+\end{frame}

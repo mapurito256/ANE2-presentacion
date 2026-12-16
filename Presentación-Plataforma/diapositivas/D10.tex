@@ -1,0 +1,29 @@
+% Reporte de cumplimiento: resultado posible para cada emisión medida
+\begin{frame}{Reporte de cumplimiento}
+    \centering
+    \small \textit{¿Lo que se midió en esta campaña coincide con lo autorizado?}
+
+    \vspace{0.4cm}
+    \begin{tikzpicture}[diag,
+        dec/.style={diamond, aspect=1.8, draw=blue!55!black, line width=0.8pt, fill=yellow!25, align=center, inner sep=1pt, font=\sffamily\scriptsize},
+        res/.style={caja, minimum width=2.6cm, font=\sffamily\small}]
+        \node[cweb, minimum width=2.4cm, font=\sffamily\small] (em) at (0,0) {Emisión\\medida};
+        \node[dec] (d1) at (3.4,0) {¿Existe\\licencia?};
+        \node[dec] (d2) at (7,-1.3) {¿Dentro de\\parámetros?};
+        \node[res, cmal] (sl) at (7,1.3) {Sin licencia asociada};
+        \node[res, cok] (ok) at (10.8,-0.4) {Cumple};
+        \node[res, caviso] (fp) at (10.8,-2.2) {Fuera de parámetros};
+        \draw[flecha] (em) -- (d1);
+        \draw[flecha] (d1) -- node[etq, above left] {no} (sl);
+        \draw[flecha] (d1) -- node[etq, below left] {sí} (d2);
+        \draw[flecha] (d2) -- node[etq, above] {sí} (ok);
+        \draw[flecha] (d2) -- node[etq, below] {no} (fp);
+    \end{tikzpicture}
+
+    \vspace{0.5cm}
+    \begin{tikzpicture}[diag]
+        \node[chip] (c1) {Desde una campaña o una alerta};
+        \node[chip, right=0.25cm of c1] (c2) {Frecuencia, ancho de banda y potencia};
+        \node[chip, right=0.25cm of c2] (c3) {Licencias del municipio medido};
+    \end{tikzpicture}
+\end{frame}

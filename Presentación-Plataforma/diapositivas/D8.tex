@@ -1,0 +1,21 @@
+% Monitoreo en vivo desde la mirada del usuario: pasos y captura
+\begin{frame}{Monitoreo en vivo}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[diag, paso/.style={cweb, minimum width=2.3cm, minimum height=1.15cm}]
+        \foreach \x/\t/\e [count=\k] in {
+            0/{Elegir\\sensor}/cweb,
+            2.75/{Elegir\\antena}/cweb,
+            5.5/{Parámetros\\{\tiny rango, ganancia,}\\{\tiny resolución}}/cweb,
+            8.25/{Iniciar}/ccoord,
+            11/{Observar\\{\tiny espectro,}\\{\tiny waterfall, audio}}/cok,
+            13.75/{Detener o\\guardar como\\campaña}/cext} {
+            \node[paso, usar/.expand once=\e] (s\k) at (\x,0) {\t};
+        }
+        \foreach \a/\b in {1/2,2/3,3/4,4/5,5/6} \draw[flecha] (s\a) -- (s\b);
+    \end{tikzpicture}%
+    }
+
+    \vspace{0.25cm}
+    \tikz\node[draw=gray!50, line width=0.6pt, inner sep=1pt] {\includegraphics[height=0.55\textheight]{pantallazo-monitoreo-campaña.png}};
+\end{frame}

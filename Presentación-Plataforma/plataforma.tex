@@ -1,0 +1,81 @@
+\documentclass[aspectratio=169]{beamer}
+
+% --- Tema y colores (los mismos de la presentación principal) ---
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+
+% --- Paquetes y librerías ---
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usetikzlibrary{shapes.geometric, shapes.symbols, arrows.meta, positioning, calc, fit, backgrounds}
+
+\graphicspath{{../imagenes/}}
+
+% --- Estilos comunes de los diagramas ---
+% Colores como en el documento conceptual: azul = interfaz, naranja = coordinación,
+% verde = datos y resultados, gris punteado = actores externos.
+\tikzset{
+    usar/.style={#1},
+    diag/.style={font=\sffamily\scriptsize, >={Stealth[scale=1.1]}},
+    caja/.style={draw=blue!55!black, line width=0.8pt, rounded corners=3pt, fill=white, align=center, minimum height=0.9cm, inner sep=4pt},
+    cweb/.style={caja, fill=blue!8},
+    ccoord/.style={caja, fill=orange!22},
+    cext/.style={caja, draw=gray!70, dashed, fill=gray!10},
+    cok/.style={caja, fill=green!15},
+    cmal/.style={caja, fill=red!15},
+    caviso/.style={caja, fill=yellow!25},
+    cbd/.style={cylinder, shape border rotate=90, aspect=0.25, draw=blue!55!black, line width=0.8pt, fill=green!15, align=center, minimum width=2.4cm, minimum height=1.1cm},
+    flecha/.style={->, line width=1pt, draw=blue!55!black},
+    dflecha/.style={<->, line width=1pt, draw=blue!55!black},
+    etq/.style={font=\sffamily\tiny, text=black!70, align=center},
+    marco/.style={draw=gray!60, dashed, rounded corners=6pt, inner sep=7pt},
+    chip/.style={rounded corners=5pt, fill=blue!55!black, text=white, font=\sffamily\scriptsize\bfseries, inner sep=4pt},
+    numero/.style={circle, fill=blue!55!black, text=white, font=\sffamily\scriptsize\bfseries, inner sep=1.5pt, minimum size=0.5cm},
+}
+
+% --- Portada ---
+\title[Plataforma de monitoreo espectral]{Plataforma de Monitoreo Espectral}
+\subtitle{Qué es, cómo se usa y cómo funciona por dentro}
+\author[GCPDS]{}
+\institute[UN]{Convenio ANE -- Universidad Nacional de Colombia, Sede Manizales}
+\date{Diciembre de 2026}
+\titlegraphic{%
+    \includegraphics[height=1.2cm]{logoAne.png}\hspace{1cm}%
+    \includegraphics[height=1.2cm]{logoUnal.png}\hspace{1cm}%
+    \includegraphics[height=1cm]{logoGCPDS.png}}
+
+\begin{document}
+
+% Un archivo por diapositiva en diapositivas/. Este orden es el de la presentación.
+\input{diapositivas/D1}  % Portada
+
+\section{Introducción}
+\input{diapositivas/D2}  % Qué es la plataforma
+\input{diapositivas/D3}  % Del dato al reporte
+
+\section{Nivel de usuario}
+\input{diapositivas/D4}  % Ingreso y autenticación
+\input{diapositivas/D5}  % Perfiles y control de acceso
+\input{diapositivas/D6}  % Navegación de la interfaz
+\input{diapositivas/D7}  % Servicios
+\input{diapositivas/D8}  % Monitoreo en vivo
+\input{diapositivas/D9}  % Campañas de medición
+\input{diapositivas/D10} % Reporte de cumplimiento
+
+\section{Funcionamiento interno}
+\input{diapositivas/D11} % Arquitectura y tecnologías
+\input{diapositivas/D12} % Comunicación en tiempo real
+\input{diapositivas/D13} % Base de datos
+\input{diapositivas/D14} % Ciclo de vida de un dato
+\input{diapositivas/D15} % Generación de un reporte
+\input{diapositivas/D16} % Estado de la red y alertas
+\input{diapositivas/D17} % Decisiones técnicas
+
+\section{Cierre}
+\input{diapositivas/D18} % Resumen
+
+\end{document}

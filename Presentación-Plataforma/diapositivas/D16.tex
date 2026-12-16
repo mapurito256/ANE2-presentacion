@@ -1,0 +1,40 @@
+% Estado de la red y alertas: verificación automática y tres miradas de un sensor
+\begin{frame}{Estado de la red y alertas}
+    \begin{columns}[c]
+        \begin{column}{0.52\textwidth}
+            \centering
+            \small\textbf{Verificación automática cada 30\,s}
+
+            \vspace{0.2cm}
+            \begin{tikzpicture}[diag]
+                \node[cok, minimum width=2.2cm] (on) at (0,0) {Sensor activo};
+                \node[cmal, minimum width=2.2cm] (off) at (4.6,0) {Sensor\\desconectado};
+                \node[caviso] (al) at (4.6,-2.1) {Alerta registrada\\y aviso a la interfaz};
+                \draw[flecha] (on) to[bend left=30] node[etq, above] {sin reporte más\\allá del umbral} (off);
+                \draw[flecha] (off) to[bend left=30] node[etq, below] {llega un\\nuevo reporte} (on);
+                \draw[flecha, dashed] (off) -- (al);
+            \end{tikzpicture}
+
+            \vspace{0.3cm}
+            \begin{tikzpicture}[diag]
+                \foreach \t [count=\k] in {Desconexión o retraso, Recursos, Temperatura, Eventos del sistema} {
+                    \pgfmathsetmacro{\cx}{mod(\k-1,2)*3.1}
+                    \pgfmathsetmacro{\cy}{-floor((\k-1)/2)*0.55}
+                    \node[chip, minimum width=2.9cm] at (\cx,\cy) {\t};
+                }
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \centering
+            \small\textbf{Tres miradas de un sensor}
+
+            \vspace{0.2cm}
+            \begin{tikzpicture}[diag, vista/.style={caja, minimum width=4.6cm, text width=4.3cm, align=left}]
+                \node[vista, cweb] (r) at (0,0) {\textbf{Registrado} {\tiny(administración)}\\identidad, nombre, ubicación};
+                \node[vista, ccoord] (c) at (0,-1.25) {\textbf{Configurado} {\tiny(operación)}\\parámetros y campañas};
+                \node[vista, cok] (o) at (0,-2.5) {\textbf{Observado} {\tiny(telemetría)}\\recursos, GPS, mediciones};
+                \draw[<->, line width=1pt, red!60!black] (r.east) to[bend left=50] node[etq, right, text=red!60!black] {diferencia\\= anomalía} (o.east);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
