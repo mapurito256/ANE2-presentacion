@@ -55,6 +55,7 @@ cd Presentación-Plataforma && latexmk -pdf plataforma.tex
 | D10 | Nivel de usuario | Reporte de cumplimiento |
 | D11 | Funcionamiento interno | Arquitectura y tecnologías |
 | D12 | Funcionamiento interno | Comunicación en tiempo real |
+| D19 | Funcionamiento interno | Flujo de datos: del sensor a la base de datos |
 | D13 | Funcionamiento interno | Base de datos |
 | D15 | Funcionamiento interno | Generación de un reporte |
 | D16 | Funcionamiento interno | Estado de la red y alertas |

@@ -17,6 +17,7 @@ Plataforma web centralizada de la entidad reguladora: opera la red de sensores, 
 
 - Tres piezas: interfaz web, servicio de coordinación (monolito modular) y servicio de análisis; más base de datos histórica.
 - El sensor siempre inicia la comunicación (consulta periódica); el servidor notifica a la interfaz por WebSocket; el audio va en un canal separado.
+- Flujo de datos (verificado en el código de la plataforma, diciembre de 2026): los sensores envían estado, ubicación y espectro. Estado y ubicación siempre se guardan; un estado anómalo genera además una alerta. El espectro del monitoreo en vivo solo se muestra; el resto se guarda ligado a su sensor y, si corresponde, a su campaña.
 - Base de datos: PostgreSQL + TimescaleDB, migrada desde SQLite (límite práctico cercano a 2 GB). El estado de los sensores ya es serie temporal; espectro y GPS aún no.
 - Reportes síncronos, con tiempos de espera de hasta una hora y caché por campaña.
 - Verificación cada 30 s: un sensor sin reportes pasa a desconectado y se genera alerta.
