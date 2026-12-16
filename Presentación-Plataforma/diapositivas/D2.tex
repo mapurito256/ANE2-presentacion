@@ -1,0 +1,32 @@
+% Flujo general: plataforma web con la que el usuario gestiona el sistema completo
+\begin{frame}{Flujo general}
+    \centering
+    \small \textbf{Plataforma web} mediante la cual el usuario \textbf{gestiona el sistema completo}:\\
+    red de sensores, mediciones, datos históricos y reportes de cumplimiento.
+
+    \vspace{0.3cm}
+    \resizebox{0.95\textwidth}{!}{%
+    \begin{tikzpicture}[diag]
+        \node[ccoord, minimum width=3.4cm, minimum height=1.4cm, font=\sffamily\small] (srv) at (0,0) {\textbf{Servidor central}\\servicio de coordinación};
+        \node[cweb, minimum width=2.4cm] (web) at (-4.6,0) {\textbf{Interfaz web}};
+        \node[cext, minimum width=2.2cm] (usr) at (-8.2,0) {Personas\\usuarias};
+        \node[cext, minimum width=2.6cm] (sen) at (5.6,0) {\textbf{Sensores RF}\\en campo};
+        \node[cbd] (bd) at (-2.2,-2.6) {Base de datos\\histórica};
+        \node[cweb, minimum width=2.6cm] (ana) at (2.2,-2.6) {\textbf{Servicio de}\\\textbf{análisis espectral}};
+        \node[cext] (lic) at (6.4,-2.6) {Licencias y\\ubicación normativa};
+        \node[cext] (idn) at (-4.6,2.1) {Identidad\\institucional};
+
+        \draw[dflecha] (usr) -- (web);
+        \draw[dflecha] (web) -- node[etq, above] {solicitudes /\\tiempo real} (srv);
+        \draw[dflecha] (srv) -- node[etq, above] {configuración ·\\espectro · audio} (sen);
+        \draw[dflecha] (srv) -- (bd);
+        \draw[dflecha] (srv) -- node[etq, right, pos=0.4] {mediciones /\\resultados} (ana);
+        \draw[flecha] (lic) -- (ana);
+        \draw[flecha, gray] (idn) -- node[etq, left] {inicio de sesión} (web);
+        \draw[flecha, gray] (idn) to[bend left=15] node[etq, above right] {valida} (srv.north);
+    \end{tikzpicture}%
+    }
+
+    \vspace{0.2cm}
+    \footnotesize Servidor central en la infraestructura privada de la entidad · acceso solo para personal autorizado
+\end{frame}

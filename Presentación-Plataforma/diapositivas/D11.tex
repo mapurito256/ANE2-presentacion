@@ -1,0 +1,37 @@
+% Arquitectura y tecnologías: piezas de la plataforma dentro del servidor institucional
+\begin{frame}{Arquitectura y tecnologías}
+    \centering
+    \resizebox{!}{0.72\textheight}{%
+    \begin{tikzpicture}[diag, tec/.style={font=\sffamily\tiny, text=black!70}]
+        % --- Dentro del servidor ---
+        \node[cweb, minimum width=2.6cm] (px) at (3.1,0) {\textbf{Proxy inverso}\\punto de entrada\\[1pt]{\tiny\color{black!70}Nginx}};
+        \node[cweb, minimum width=3.4cm] (web) at (8.6,1.5) {\textbf{Interfaz web}\\{\tiny\color{black!70}React · TypeScript · Vite}\\{\tiny\color{black!70}Tailwind · Plotly · Leaflet}};
+        \node[ccoord, minimum width=3.4cm, minimum height=1.2cm] (co) at (8.6,-0.6) {\textbf{Servicio de coordinación}\\{\tiny\color{black!70}Node.js · Express · TypeScript}\\{\tiny\color{black!70}API REST + WebSocket}};
+        \node[cbd, minimum width=3.2cm, minimum height=1.3cm] (bd) at (8.6,-3.3) {\textbf{Base de datos}\\{\tiny PostgreSQL + TimescaleDB}};
+        \node[cweb, minimum width=3cm] (an) at (13,-0.6) {\textbf{Servicio de análisis}\\{\tiny\color{black!70}Python · Flask}\\{\tiny\color{black!70}NumPy · SciPy}};
+        \begin{scope}[on background layer]
+            \node[marco, fill=blue!3, fit=(px)(web)(co)(bd)(an)] (srv) {};
+        \end{scope}
+        \node[anchor=south west, font=\sffamily\scriptsize\bfseries] at (srv.north west) {Servidor institucional privado · contenedores Docker};
+
+        % --- Externos ---
+        \node[cext] (usr) at (-0.9,0.9) {Personas\\(navegador)};
+        \node[cext] (sen) at (-0.9,-1.1) {Sensores RF\\en campo};
+        \node[cext] (idn) at (8.6,3.7) {Identidad institucional\\(Azure AD)};
+        \node[cext] (lic) at (13,-3.3) {Licencias y\\ubicación normativa};
+
+        % --- Conexiones ---
+        \draw[dflecha] (usr) -- node[etq, above, sloped] {HTTPS} (px);
+        \draw[dflecha] (sen) -- node[etq, below, sloped] {LTE / red} (px);
+        \draw[flecha] (px.east) -- ++(0.7,0) |- node[etq, above, pos=0.62] {archivos estáticos} (web);
+        \draw[dflecha] ([xshift=0.7cm]px.east) |- node[etq, below, pos=0.62] {API y tiempo real} (co);
+        \draw[dflecha] (co) -- (bd);
+        \draw[dflecha] (co) -- node[etq, above] {reportes} (an);
+        \draw[flecha] (lic) -- (an);
+        \draw[flecha, gray] (idn) -- node[etq, right] {inicio de sesión} (web);
+    \end{tikzpicture}%
+    }
+
+    \vspace{0.15cm}
+    \footnotesize Configuración por variables de entorno: el mismo artefacto sirve en desarrollo, red privada y producción
+\end{frame}

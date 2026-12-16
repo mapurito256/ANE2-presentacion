@@ -1,0 +1,40 @@
+% Campañas de medición: qué las define y su ciclo de vida
+\begin{frame}{Campañas de medición}
+    \centering
+    \vspace*{0.1cm}\resizebox{0.75\textwidth}{!}{%
+    \begin{tikzpicture}[diag, est/.style={cweb, minimum width=2.3cm}]
+        \node[est] (p) at (0,0) {Programada};
+        \node[est] (e) at (5,0) {En ejecución};
+        \node[est, cok] (c) at (10,0) {Terminada};
+        \node[est, cmal] (x) at (5,-1.6) {Cancelada};
+        \draw[flecha] (p) -- node[etq, below] {manual o\\por fecha} (e);
+        \draw[flecha] (e) -- node[etq, below] {cierre\\automático} (c);
+        \draw[flecha, dashed, gray] (p.south) |- (x.west);
+        \draw[flecha, dashed, gray] (e.south) -- (x.north);
+    \end{tikzpicture}%
+    }
+
+    \vspace{0.1cm}
+    \begin{columns}[c]
+        \begin{column}{0.4\textwidth}
+            \centering
+            \small\textbf{Una campaña define}
+
+            \vspace{0.15cm}
+            \begin{tikzpicture}[diag]
+                \foreach \t [count=\k] in {Nombre, Fechas, Horario, Intervalo, {Rango y resolución}, Sensores} {
+                    \pgfmathsetmacro{\cx}{mod(\k-1,2)*2.9}
+                    \pgfmathsetmacro{\cy}{-floor((\k-1)/2)*0.6}
+                    \node[chip, minimum width=2.7cm] at (\cx,\cy) {\t};
+                }
+            \end{tikzpicture}
+
+            \vspace{0.2cm}
+            \scriptsize El sensor la consulta y la ejecuta\\\textbf{sin intervención humana}
+        \end{column}
+        \begin{column}{0.58\textwidth}
+            \centering
+            \tikz\node[draw=gray!50, line width=0.6pt, inner sep=1pt] {\includegraphics[width=\dimexpr\linewidth-3pt\relax, height=0.4\textheight, keepaspectratio]{pantallazo_campaña.png}};
+        \end{column}
+    \end{columns}
+\end{frame}

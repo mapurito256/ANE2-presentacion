@@ -1,0 +1,38 @@
+% Estado de la red y alertas: verificación automática y captura del panel de alertas
+\begin{frame}{Estado de la red y alertas}
+    \begin{columns}[c]
+        \begin{column}{0.44\textwidth}
+            \centering
+            \small\textbf{Verificación automática cada 30\,s}
+
+            \vspace{0.2cm}
+            \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}[diag]
+                \node[cok, minimum width=2.2cm] (on) at (0,0) {Sensor activo};
+                \node[cmal, minimum width=2.2cm] (off) at (4.6,0) {Sensor\\desconectado};
+                \node[caviso] (al) at (4.6,-2.2) {Alerta registrada\\y aviso a la interfaz};
+                \draw[flecha] (on) to[bend left=30] node[etq, above] {sin reporte más\\allá del umbral} (off);
+                \draw[flecha] (off) to[bend left=30] node[etq, below] {llega un\\nuevo reporte} (on);
+                \draw[flecha, dashed] (off) -- (al);
+            \end{tikzpicture}%
+            }
+
+            \vspace{0.35cm}
+            \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}[diag]
+                \node[chip, minimum width=2.9cm] (a1) at (0,0) {Desconexión o retraso};
+                \node[chip, minimum width=2.9cm] (a2) at (3.1,0) {Recursos};
+                \node[chip, minimum width=2.9cm] (a3) at (0,-0.55) {Temperatura};
+                \node[chip, minimum width=2.9cm] (a4) at (3.1,-0.55) {Eventos del sistema};
+            \end{tikzpicture}%
+            }
+        \end{column}
+        \begin{column}{0.54\textwidth}
+            \centering
+            \tikz\node[draw=gray!50, line width=0.6pt, inner sep=1pt] {\includegraphics[width=\dimexpr\linewidth-3pt\relax]{pantallazo_alertas.png}};
+
+            \vspace{0.1cm}
+            \scriptsize Panel de alertas: sensores y campañas fuera de parámetros
+        \end{column}
+    \end{columns}
+\end{frame}

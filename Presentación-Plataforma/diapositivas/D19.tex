@@ -1,0 +1,46 @@
+% Flujo de datos: de lo que envían los sensores a lo que queda en la base de datos
+\begin{frame}{Flujo de datos: del sensor a la base de datos}
+    \centering
+    \resizebox{0.96\textwidth}{!}{%
+    \begin{tikzpicture}[diag,
+        dato/.style={cweb, minimum width=2.3cm, minimum height=0.85cm},
+        guardado/.style={cok, minimum width=3cm, minimum height=0.8cm},
+        dec/.style={diamond, aspect=1.8, draw=blue!55!black, line width=0.8pt, fill=yellow!25, align=center, inner sep=1pt}]
+        % --- Origen y tipos de dato ---
+        \node[cext, minimum width=2cm, minimum height=1.2cm] (sen) at (0,-0.3) {\textbf{Sensores RF}\\en campo};
+        \node[dato] (est) at (3,1.1) {\textbf{Estado}\\{\tiny temperatura, recursos}};
+        \node[dato] (ubi) at (3,-0.55) {\textbf{Ubicación}};
+        \node[dato] (esp) at (3,-1.65) {\textbf{Espectro}};
+
+        % --- Recepción ---
+        \node[ccoord, minimum width=2.5cm, minimum height=4.1cm] (co) at (6.2,0) {\textbf{Servicio de}\\\textbf{coordinación}\\[4pt]recibe e\\identifica\\el sensor};
+
+        % --- Base de datos ---
+        \node[guardado] (gest) at (13,1.65) {Historial de estados};
+        \node[guardado] (gale) at (13,0.55) {Alertas};
+        \node[guardado] (gubi) at (13,-0.55) {Historial de ubicaciones};
+        \node[guardado] (gesp) at (13,-1.65) {Mediciones de espectro};
+        \node[marco, fit=(gest)(gale)(gubi)(gesp)] (bd) {};
+        \node[above=1pt of bd, font=\sffamily\scriptsize\bfseries] {Base de datos histórica};
+
+        % --- El monitoreo en vivo no se guarda ---
+        \node[dec] (viv) at (9.35,-1.65) {¿Monitoreo\\en vivo?};
+        \node[cweb, minimum width=2.8cm] (pan) at (9.35,-3.45) {\textbf{Solo en pantalla}\\no se guarda};
+
+        % --- Conexiones ---
+        \foreach \d in {est,ubi,esp} {
+            \draw[flecha] (sen.east) -- (\d.west);
+            \draw[flecha] (\d.east) -- (\d.east -| co.west);
+        }
+        \draw[flecha] (co.east |- gest) -- (gest.west);
+        \draw[flecha] (co.east |- gale) -- node[etq, above, pos=0.45] {si hay una anomalía} (gale.west);
+        \draw[flecha] (co.east |- gubi) -- (gubi.west);
+        \draw[flecha] (co.east |- viv) -- (viv.west);
+        \draw[flecha] (viv.east) -- node[etq, above, pos=0.3] {no} (gesp.west);
+        \draw[flecha] (viv.south) -- node[etq, right] {sí} (pan.north);
+    \end{tikzpicture}%
+    }
+
+    \vspace{0.15cm}
+    \footnotesize Cada medición guardada queda ligada a \textbf{su sensor} y, si corresponde, a \textbf{su campaña}
+\end{frame}

@@ -1,0 +1,38 @@
+% Base de datos: motor, migración y dominios de información
+\begin{frame}{Base de datos}
+    \centering
+    \begin{columns}[c]
+        \begin{column}{0.36\textwidth}
+            \centering
+            \begin{tikzpicture}[diag]
+                \node[cbd, fill=gray!15, draw=gray!70, minimum width=2.2cm] (old) at (0,2.4) {SQLite\\{\tiny archivo único}};
+                \node[cbd, minimum width=3.4cm, minimum height=1.6cm, font=\sffamily\small] (new) at (0,-0.4) {\textbf{PostgreSQL}\\+ TimescaleDB};
+                \draw[flecha, line width=1.5pt] (old) -- node[etq, right, text width=2.2cm, align=left] {migración\\progresiva} (new);
+                \node[etq, font=\sffamily\scriptsize, text=red!60!black, right=0.15cm of old, text width=1.8cm, align=left] {$\approx$2\,GB:\\bloqueos y\\degradación};
+                \node[etq, font=\sffamily\scriptsize, below=0.2cm of new] {relacional de servidor\\+ series temporales};
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.62\textwidth}
+            \centering
+            \begin{tikzpicture}[diag, dom/.style={caja, minimum width=3.6cm, minimum height=1.7cm, text width=3.3cm, align=left}]
+                \node[dom, cweb] (id) at (0,1.05) {\textbf{Identidad y acceso}\\usuarios, roles,\\bitácora de acciones};
+                \node[dom, cweb] (se) at (4.3,1.05) {\textbf{Sensores y configuración}\\sensores, antenas,\\parámetros de adquisición};
+                \node[dom, cok] (ca) at (0,-1.05) {\textbf{Datos de campo}\\estado {\tiny(serie temporal)},\\GPS, espectro, alertas};
+                \node[dom, ccoord] (cp) at (4.3,-1.05) {\textbf{Campañas y reportes}\\sensores asignados,\\reportes en caché};
+                \draw[flecha] (id) -- (se);
+                \draw[dflecha] (se) -- (cp);
+                \draw[dflecha] (se) -- (ca);
+                \draw[dflecha] (ca) -- (cp);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.45cm}
+    \resizebox{0.97\textwidth}{!}{\begin{tikzpicture}[diag]
+        \node[chip] (c1) {Transacciones ACID};
+        \node[chip, right=0.25cm of c1] (c2) {Pool de conexiones};
+        \node[chip, right=0.25cm of c2] (c3) {Estado particionado por tiempo};
+        \node[chip, right=0.25cm of c3] (c4) {Índices por sensor y fecha};
+        \node[chip, right=0.25cm of c4] (c5) {Caché de reportes};
+    \end{tikzpicture}}
+\end{frame}
