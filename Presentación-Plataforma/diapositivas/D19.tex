@@ -1,0 +1,39 @@
+% Control de usuarios y sesiones: flujo de ingreso y perfiles de acceso
+\begin{frame}{Control de usuarios y sesiones}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[diag, paso/.style={caja, minimum width=2.6cm, minimum height=1.1cm}]
+        \node[paso, cext] (usr) at (0,0) {\textbf{Usuario}\\pantalla de ingreso};
+        \node[paso, cweb, minimum width=3cm] (inst) at (3.9,0.85) {\textbf{Cuenta institucional}\\credencial corporativa};
+        \node[paso, cweb, minimum width=3cm] (loc) at (3.9,-0.85) {\textbf{Cuenta local}\\cuentas de servicio};
+        \node[paso, ccoord] (srv) at (7.8,0) {\textbf{Servidor}\\valida y crea la sesión};
+        \node[paso, cweb] (rol) at (11.2,0) {\textbf{Rol}\\técnico o administrador};
+        \node[paso, cok] (menu) at (14.6,0) {\textbf{Funciones}\\habilitadas por rol};
+
+        \draw[flecha] (usr.east) -- ++(0.3,0) |- (inst.west);
+        \draw[flecha] (usr.east) -- ++(0.3,0) |- (loc.west);
+        \draw[flecha] (inst.east) -| ([xshift=-0.3cm]srv.west) -- (srv.west);
+        \draw[flecha] (loc.east) -| ([xshift=-0.3cm]srv.west) -- (srv.west);
+        \draw[flecha] (srv) -- (rol);
+        \draw[flecha] (rol) -- (menu);
+
+        \node[etq, font=\sffamily\scriptsize\itshape, below=0.2cm of srv] {¿quién eres?};
+        \node[etq, font=\sffamily\scriptsize\itshape, below=0.2cm of rol] {¿qué puedes hacer?};
+    \end{tikzpicture}%
+    }
+
+    \vspace{0.6cm}
+    \begin{tikzpicture}[diag,
+        perfil/.style={rounded corners=6pt, line width=0.8pt, minimum width=6.2cm, minimum height=2.3cm, text width=5.8cm, align=center, font=\sffamily\scriptsize}]
+        \node[perfil, fill=blue!8, draw=blue!55!black] (tec) at (0,0)
+            {{\small\textbf{Técnico / operador}}\\[4pt]
+             Dispositivos y mapa · Monitoreo en vivo\\Campañas · Alertas · Reportes};
+        \node[perfil, fill=orange!12, draw=orange!60!black] (adm) at (7,0)
+            {{\small\textbf{Administrador}}\\[4pt]
+             Todo lo del técnico, y además:\\Antenas · Sensores · Usuarios y roles\\Parámetros del sistema};
+        \draw[flecha, line width=1.4pt] (tec) -- node[etq, above] {amplía} (adm);
+    \end{tikzpicture}
+
+    \vspace{0.3cm}
+    \footnotesize Sesión compartida entre pestañas · acciones registradas con usuario y hora
+\end{frame}
