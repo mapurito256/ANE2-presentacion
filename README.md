@@ -49,8 +49,6 @@ cd Presentación-Plataforma && latexmk -pdf plataforma.tex
 |---------|---------|-----------|
 | D1 | — | Portada |
 | D2 | Introducción | Flujo general |
-| D3 | Introducción | Del dato al reporte |
-| D6 | Nivel de usuario | Navegación de la interfaz |
 | D7 | Nivel de usuario | Servicios |
 | D8 | Nivel de usuario | Monitoreo en vivo |
 | D9 | Nivel de usuario | Campañas de medición |
